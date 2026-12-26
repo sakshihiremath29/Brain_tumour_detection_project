@@ -39,9 +39,16 @@ checkpoint = torch.load(
     map_location=device,
     weights_only=False
 )
+# Verify class ordering
+if checkpoint.get("classes") != CLASSES:
+    raise ValueError(
+        "Checkpoint class order does not match config.py!"
+    )
 
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
+
+print("Checkpoint class order verified.")
 
 
 # 4. Generate predictions

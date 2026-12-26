@@ -67,3 +67,41 @@ Grad-CAM generates heatmaps to illustrate image regions that influenced the mode
 
 ## Author
 Developed as an academic AI/ML project.
+
+## Latest Model Performance
+
+### Brain Tumour Classification
+
+- Architecture: ResNet18
+- Number of classes: 4
+- Test images: 889
+- Test accuracy: **93.59%**
+- Training epochs: 10
+
+### MRI Image Verification
+
+- Architecture: ResNet18
+- Classes: MRI and Non-MRI
+- Training images: 4,246
+- Validation images: 939
+- Best validation accuracy: **99.25%**
+- Training epochs: 8
+
+*Note: MRI verification accuracy is validation accuracy, not independent test accuracy.*
+
+### Explainable AI
+
+Grad-CAM (Gradient-weighted Class Activation Mapping) generates heatmap visualizations showing image regions that influenced the model's prediction.
+
+### Application Features
+
+1. MRI image verification.
+2. Non-MRI image rejection.
+3. Four-class brain tumour classification.
+4. Prediction confidence display.
+5. Grad-CAM visualization.
+6. Model performance metrics and confusion matrix.
+
+### Disclaimer
+
+This project is an academic prototype for educational purposes only. It is not a medical diagnostic tool and must not be used for clinical decisions.
