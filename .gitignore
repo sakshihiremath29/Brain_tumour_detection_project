@@ -206,3 +206,9 @@ MRI_Verification_Dataset/
 venv/
 *.zip
 *.pth
+glioma_errors.png
+meningioma_errors.png
+no_tumor_errors.png
+pituitary_errors.png
+misclassified_contact_sheet.png
+screenshot.png
