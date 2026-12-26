@@ -36,7 +36,7 @@ NeuroVision AI is an academic deep learning project that analyses brain MRI imag
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sakshihiremath29/Brain_tumour_detection_project.git
 cd Brain_tumour_detection_project
 ```
 
