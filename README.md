@@ -1,79 +1,74 @@
 # NeuroVision AI – Brain Tumour Detection Using Explainable AI
 
-## Project Overview
-NeuroVision AI is an academic deep learning project that analyses brain MRI images and classifies them into four categories using a ResNet18 model. It also uses Grad-CAM to visually explain which image regions influenced the prediction.
+## 1. Project Overview
 
-## Features
-- Brain MRI image upload and analysis
-- Preliminary MRI image verification
-- Classification into four categories:
-  - Glioma
-  - Meningioma
-  - No Tumour
-  - Pituitary
-- Prediction confidence and class-wise probabilities
-- Grad-CAM heatmap visualisation
-- Model performance report and confusion matrix
-- Streamlit-based interactive interface
+NeuroVision AI is an academic deep learning application that analyses brain MRI images and classifies them into four categories using a ResNet18 convolutional neural network.
 
-## Technologies Used
-- Python
-- PyTorch
-- ResNet18
-- Streamlit
-- Pillow
-- NumPy
-- Matplotlib
-- Scikit-learn
+The application includes preliminary MRI image verification and Grad-CAM visualization to help explain the regions influencing model predictions.
 
-## Model Performance
-- Test accuracy: **93.59%**
-- Independent test images: **889**
-- Training epochs: **10**
+## 2. Project Objectives
 
-## Installation
+- Develop a deep learning model for brain tumour classification.
+- Distinguish MRI-like images from ordinary non-MRI images.
+- Display prediction confidence and class probabilities.
+- Visualize model predictions using Grad-CAM.
+- Provide an interactive interface using Streamlit.
 
-Clone the repository:
+## 3. Main Features
 
-```bash
-git clone https://github.com/sakshihiremath29/Brain_tumour_detection_project.git
-cd Brain_tumour_detection_project
-```
+- Brain MRI image upload.
+- Preliminary MRI verification.
+- Non-MRI image rejection.
+- Four-class brain tumour classification.
+- Prediction confidence and class-wise probabilities.
+- Grad-CAM heatmap visualization.
+- Confusion matrix and classification report.
+- Interactive Streamlit interface.
 
-Create and activate a virtual environment:
+## 4. Technologies Used
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
+- Programming Language: Python
+- Deep Learning Framework: PyTorch
+- CNN Architecture: ResNet18
+- Interface: Streamlit
+- Image Processing: Pillow, OpenCV
+- Numerical Processing: NumPy
+- Data Visualization: Matplotlib
+- Model Evaluation: Scikit-learn
 
-Install dependencies:
+## 5. Dataset
 
-```bash
-python -m pip install -r requirements.txt
-```
+The brain MRI classification dataset contains four categories:
 
-Run the application:
+- Glioma
+- Meningioma
+- No Tumour
+- Pituitary
 
-```bash
-streamlit run app.py
-```
+Dataset distribution:
 
-## Project Disclaimer
-This project is developed for academic and educational purposes only. It is not a medical diagnostic system. Predictions and confidence scores must not be used for clinical decisions.
+| Split | Images |
+|---|---:|
+| Training | 4,160 |
+| Validation | 892 |
+| Testing | 889 |
+| Total | 5,941 |
 
-## Explainable AI
-Grad-CAM generates heatmaps to illustrate image regions that influenced the model's prediction. These heatmaps do not represent confirmed tumour boundaries.
+The MRI verification dataset contains MRI and non-MRI image categories.
 
-## Author
-Developed as an academic AI/ML project.
+## 6. Model Architecture
 
-## Latest Model Performance
+The project uses ResNet18 with transfer learning.
+
+The pretrained network is adapted for four-class brain tumour classification. The final classification layer is replaced to produce predictions for the four categories.
+
+A separate ResNet18-based binary classification model performs preliminary MRI and non-MRI verification.
+
+## 7. Model Performance
 
 ### Brain Tumour Classification
 
 - Architecture: ResNet18
-- Number of classes: 4
 - Test images: 889
 - Test accuracy: **93.59%**
 - Training epochs: 10
@@ -87,21 +82,73 @@ Developed as an academic AI/ML project.
 - Best validation accuracy: **99.25%**
 - Training epochs: 8
 
-*Note: MRI verification accuracy is validation accuracy, not independent test accuracy.*
+Note: The verification dataset is imbalanced. The 99.25% result is validation accuracy, not independent test accuracy. Further evaluation on a separate, representative test dataset is required.
 
-### Explainable AI
+## 8. Explainable AI – Grad-CAM
 
-Grad-CAM (Gradient-weighted Class Activation Mapping) generates heatmap visualizations showing image regions that influenced the model's prediction.
+Grad-CAM (Gradient-weighted Class Activation Mapping) generates heatmaps highlighting image regions that influenced the model's prediction.
 
-### Application Features
+These visualizations help interpret model behaviour but do not identify confirmed tumour boundaries.
 
-1. MRI image verification.
-2. Non-MRI image rejection.
-3. Four-class brain tumour classification.
-4. Prediction confidence display.
-5. Grad-CAM visualization.
-6. Model performance metrics and confusion matrix.
+## 9. Installation and Execution
 
-### Disclaimer
+### Clone the Repository
 
-This project is an academic prototype for educational purposes only. It is not a medical diagnostic tool and must not be used for clinical decisions.
+```bash
+git clone https://github.com/sakshihiremath29/Brain_tumour_detection_project.git
+cd Brain_tumour_detection_project
+```
+
+### Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Activate the Environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Model Checkpoints
+
+Ensure these trained model files are available in the project root:
+
+- `best_brain_tumor_cnn.pth`
+- `best_mri_verification.pth`
+
+They are required for inference. They are not included in the GitHub repository, so they must be obtained separately from the project owner or generated by training.
+
+### Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+## 10. Project Screenshots
+
+Screenshots of the application are available in the `screenshots/` directory.
+
+## 11. Limitations and Future Scope
+
+- The MRI verification dataset is imbalanced.
+- Independent testing of the MRI verification model is still required.
+- Model predictions may contain classification errors.
+- Future work can include larger and more diverse datasets, improved verification, and additional independent evaluation.
+
+## 12. Disclaimer
+
+NeuroVision AI is an academic prototype developed for educational purposes only. It is not a medical diagnostic system and must not be used for clinical decisions.
+
+## Author
+
+Developed as an academic AI/ML project.

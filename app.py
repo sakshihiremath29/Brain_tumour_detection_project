@@ -1,3 +1,4 @@
+
 import io
 from pathlib import Path
 from textwrap import dedent
@@ -243,19 +244,16 @@ st.sidebar.caption(
 # --------------------------------------------------
 # 7. HOME PAGE
 # --------------------------------------------------
-# --------------------------------------------------
-# 7. HOME PAGE
-# --------------------------------------------------
 
 if page == "Home":
 
     st.markdown(
         """
-<div class="hero">
-    <h1>Understand the Brain.<br>
-    Explore the Power of AI.</h1>
-    <p>An academic demonstration of brain MRI classification with Explainable Artificial Intelligence.</p>
-</div>
+        <div class="hero">
+            <h1>Understand the Brain.<br>
+            Explore the Power of AI.</h1>
+            <p>An academic demonstration of brain MRI classification with Explainable Artificial Intelligence.</p>
+        </div>
         """,
         unsafe_allow_html=True
     )
@@ -271,26 +269,26 @@ if page == "Home":
 
     with col1:
         st.markdown("""
-<div class="info-card">
-    <h3>🧠 AI Classification</h3>
-    <p>Explore brain MRI image classification using ResNet18.</p>
-</div>
+        <div class="info-card">
+            <h3>🧠 AI Classification</h3>
+            <p>Explore brain MRI image classification using ResNet18.</p>
+        </div>
         """, unsafe_allow_html=True)
 
     with col2:
         st.markdown("""
-<div class="info-card">
-    <h3>🔍 Explainable AI</h3>
-    <p>Visualise which image regions influence model predictions.</p>
-</div>
+        <div class="info-card">
+            <h3>🔍 Explainable AI</h3>
+            <p>Visualise which image regions influence model predictions.</p>
+        </div>
         """, unsafe_allow_html=True)
 
     with col3:
         st.markdown("""
-<div class="info-card">
-    <h3>📊 Model Insights</h3>
-    <p>Explore model performance and evaluation results.</p>
-</div>
+        <div class="info-card">
+            <h3>📊 Model Insights</h3>
+            <p>Explore model performance and evaluation results.</p>
+        </div>
         """, unsafe_allow_html=True)
 
     st.info(
@@ -407,6 +405,15 @@ elif page == "MRI Analysis":
                         f"{verification_confidence:.2f}%"
                     )
 
+                    # LOW CONFIDENCE WARNING
+
+                    if verification_confidence < 70:
+                        st.warning(
+                            "Low MRI verification confidence. "
+                            "The uploaded image may need manual review. "
+                            "This result is uncertain."
+                        )
+
                     # REJECT NON-MRI IMAGES
 
                     if verification_class != "mri":
@@ -520,6 +527,11 @@ elif page == "MRI Analysis":
                         "Grad-CAM highlights image regions that influenced "
                         "the model's prediction. It does not confirm the "
                         "presence or location of a tumour."
+                    )
+
+                    st.warning(
+                        "This AI prediction is for academic demonstration "
+                        "only and is not a medical diagnosis."
                     )
 
                 except Exception as error:
